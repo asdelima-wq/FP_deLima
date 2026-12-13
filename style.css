@@ -1,0 +1,72 @@
+/* 0. Design tokens */
+:root{
+  --primary:#5b2a86;
+  --primary-soft:#efe6f8;
+  --accent:#a8439a;
+  --petal:#c9a6e4;
+  --bg:#fbf8fe;
+  --surface:#ffffff;
+  --text:#2a1f33;
+  --border:#d9c7ea;
+  --radius:14px;
+  --space:1rem;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;line-height:1.6;color:var(--text);background:var(--bg)}
+img{max-width:100%;height:auto}
+h1,h2,h3,.logo{font-family:"Palatino Linotype",Georgia,serif;color:var(--primary);line-height:1.25}
+h2::before{content:"\273F  ";color:var(--accent)}
+a{color:var(--primary)}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--primary);color:#fff;padding:.6rem 1rem;z-index:10}
+.skip-link:focus{left:0}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header{background:var(--primary);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space);padding:var(--space) 1.5rem;border-bottom:6px solid var(--petal)}
+.logo{color:#fff;text-decoration:none;font-size:1.4rem;font-weight:bold}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+nav a{display:block;color:#fff;text-decoration:none;padding:.4rem .8rem;border-radius:999px;transition:background .2s}
+nav a:hover{background:var(--accent)}
+nav a.active{background:#fff;color:var(--primary);font-weight:bold}
+main{max-width:1000px;margin:0 auto;padding:2rem 1.25rem}
+.hero{background:var(--primary-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cg fill='%23c9a6e4' opacity='.45'%3E%3Ccircle cx='45' cy='30' r='10'/%3E%3Ccircle cx='58' cy='40' r='10'/%3E%3Ccircle cx='53' cy='56' r='10'/%3E%3Ccircle cx='37' cy='56' r='10'/%3E%3Ccircle cx='32' cy='40' r='10'/%3E%3C/g%3E%3Ccircle cx='45' cy='45' r='6' fill='%23f2c14e'/%3E%3C/svg%3E");padding:2.5rem 1.5rem;border-radius:var(--radius);border:1px solid var(--border);font-size:1.15rem}
+.hero p{background:rgba(255,255,255,.85);padding:.75rem 1rem;border-radius:var(--radius);max-width:60ch}
+.button,button{display:inline-block;background:var(--primary);color:#fff;border:0;padding:.7rem 1.4rem;border-radius:999px;font:inherit;text-decoration:none;cursor:pointer;transition:transform .2s}
+.button:hover,button:hover{transform:translateY(-2px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.card{min-width:0;background:var(--surface);border:1px solid var(--border);border-top:5px solid var(--petal);border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem}
+.card h3{margin-top:0}
+.artifact-meta{font-size:.9rem;color:var(--accent);font-style:italic}
+figure{margin:1rem 0}
+figcaption{font-size:.9rem;font-style:italic;margin-top:.4rem}
+pre{background:var(--primary-soft);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto}
+code{font-family:Consolas,monospace}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+caption{font-weight:bold;text-align:left;padding:.5rem 0}
+th,td{border:1px solid var(--border);padding:.6rem;text-align:left}
+thead th{background:var(--primary);color:#fff}
+tbody th{background:var(--primary-soft)}
+.reflection{background:var(--surface);border-left:6px solid var(--accent);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:1rem}
+.two-col{display:grid;grid-template-columns:2fr 1fr;gap:2rem}
+.two-col>*{min-width:0}
+aside{background:var(--primary-soft);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;align-self:start}
+dt{font-weight:bold;color:var(--primary)}
+dd{margin:0 0 .6rem}
+/* About page: profile layout */
+.profile{display:flex;gap:1.5rem;align-items:center;margin-bottom:1.5rem}
+.profile img{border-radius:50%;border:4px solid var(--petal);flex:none}
+/* Contact page: form */
+form{display:flex;flex-direction:column;gap:.5rem}
+input,textarea{font:inherit;padding:.6rem;border:2px solid var(--border);border-radius:8px;width:100%}
+input:focus,textarea:focus{outline:3px solid var(--accent);border-color:var(--primary)}
+footer{text-align:center;padding:1.5rem;background:var(--primary-soft);border-top:6px solid var(--petal);color:var(--text)}
+@media (max-width:600px){
+  header{flex-direction:column;align-items:flex-start}
+  .two-col{grid-template-columns:1fr}
+  .profile{flex-direction:column;text-align:center}
+  .grid{grid-template-columns:1fr}
+  form{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  nav a,.button,button{transition:none}
+  .button:hover,button:hover{transform:none}
+}
